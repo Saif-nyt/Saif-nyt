@@ -9,6 +9,7 @@
 main{width:min(960px,100%)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:2px;color:var(--cyan)}.stats{display:flex;gap:18px;color:#a9c8dd}.stats b{color:#fff}
 .panel{border:1px solid #1b5572;border-radius:16px;padding:12px;background:#071426;box-shadow:0 0 45px #00bfff16, inset 0 0 30px #00bfff08}
 canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;background:#050d1b;image-rendering:pixelated}
+canvas:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 3px 2px;color:#8eabc0;font-size:12px}
 button{font:inherit;color:#06111c;background:linear-gradient(135deg,#4be6ff,#9d8cff);border:0;border-radius:8px;padding:10px 16px;font-weight:900;cursor:pointer}button:focus-visible{outline:2px solid white;outline-offset:3px}
 .controls{display:flex;gap:8px;align-items:center}.pad{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,30px);gap:4px}.pad button{padding:0;font-size:12px;touch-action:none;user-select:none;-webkit-user-select:none}.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .right{grid-column:3;grid-row:2}
@@ -16,8 +17,8 @@ button{font:inherit;color:#06111c;background:linear-gradient(135deg,#4be6ff,#9d8
 @media(max-width:520px){body{padding:14px}.stats{gap:10px;font-size:12px}.bottom{font-size:10px}.panel{padding:8px}}
 </style></head>
 <body><main>
-<header><div><div class="brand">SAIF.EXE <span style="color:#7897b0">// NEON CORE RUN</span></div><div style="color:#7897b0;font-size:12px">A tiny arcade side quest</div></div><div class="stats"><span>SCORE <b id="score">000</b></span><span>BEST <b id="best">000</b></span><span>CORES <b id="cores">0</b></span></div></header>
-<section class="panel"><canvas id="game" width="960" height="540" role="img" aria-label="Neon Core Run game. Use arrow keys or WASD to move, jump, and collect glowing cores."></canvas>
+<header><div><div class="brand">SAIF.EXE <span style="color:#7897b0">// NEON CORE RUN</span></div><div style="color:#7897b0;font-size:12px">Collect cores, clear waves, and keep running.</div></div><div class="stats"><span>SCORE <b id="score">000</b></span><span>BEST <b id="best">000</b></span><span>CORES <b id="cores">0</b></span></div></header>
+<section class="panel"><canvas id="game" width="960" height="540" role="application" tabindex="0" aria-label="Endless Neon Core Run. Use arrow keys or A and D to move, and Up, W, or Space to jump. Collect glowing cores to start another wave."></canvas>
 <div class="bottom"><span>MOVE: ← → / A D &nbsp; JUMP: ↑ / W / SPACE &nbsp; RESTART: R</span><div class="controls"><button id="restart">RESTART</button><div class="pad" aria-label="Touch controls"><button class="up" data-key="ArrowUp" aria-label="Jump">▲</button><button class="left" data-key="ArrowLeft" aria-label="Move left">◀</button><button class="right" data-key="ArrowRight" aria-label="Move right">▶</button></div></div></div></section>
 <p style="color:#7897b0;font-size:12px;margin:12px 2px">Built for the README arcade. No dependencies, no tracking — just a little JavaScript game.</p>
 </main>
@@ -25,11 +26,17 @@ button{font:inherit;color:#06111c;background:linear-gradient(135deg,#4be6ff,#9d8
 (()=> {
 const c=document.getElementById('game'),ctx=c.getContext('2d'),W=c.width,H=c.height;
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),coresEl=document.getElementById('cores');
-let keys={},score=0,cores=0,best=Number(localStorage.getItem('saifArcadeBest')||0),frame=0,ended=false;
+let keys={},score=0,cores=0,wave=1,waveCores=0,frame=0,storageAvailable=true;
+let best=0;
 const player={x:100,y:400,vx:0,vy:0,w:28,h:38,ground:false};
 let platforms=[],orbs=[];
-function level(){platforms=[{x:0,y:485,w:960,h:55},{x:180,y:395,w:150,h:16},{x:405,y:325,w:150,h:16},{x:650,y:395,w:150,h:16},{x:785,y:275,w:120,h:16}];orbs=[{x:250,y:355},{x:475,y:285},{x:720,y:355},{x:835,y:235},{x:570,y:445},{x:115,y:445}].map(o=>({...o,taken:false}));}
-function reset(){score=0;cores=0;ended=false;player.x=70;player.y=400;player.vx=player.vy=0;level();hud();}
+const coreZones=[{minX:130,maxX:170,y:445},{minX:195,maxX:315,y:355},{minX:420,maxX:540,y:285},{minX:665,maxX:785,y:355},{minX:800,maxX:890,y:235},{minX:370,maxX:610,y:445}];
+function level(){platforms=[{x:0,y:485,w:960,h:55},{x:180,y:395,w:150,h:16},{x:405,y:325,w:150,h:16},{x:650,y:395,w:150,h:16},{x:785,y:275,w:120,h:16}];}
+function spawnWave(){orbs=coreZones.map(zone=>({x:zone.minX+Math.random()*(zone.maxX-zone.minX),y:zone.y,taken:false}));}
+function readBest(){try{const saved=Number(localStorage.getItem('saifArcadeBest')||0);return Number.isFinite(saved)?Math.max(0,saved):0;}catch(error){storageAvailable=false;console.warn('High score storage is unavailable; the game will continue without saving it.',error);return 0;}}
+function saveBest(){if(!storageAvailable)return;try{localStorage.setItem('saifArcadeBest',String(best));}catch(error){storageAvailable=false;console.warn('High score could not be saved; the game will continue without saving it.',error);}}
+function recordBest(){if(score>best){best=score;saveBest();}}
+function reset(){score=0;cores=0;wave=1;waveCores=0;player.x=70;player.y=400;player.vx=player.vy=0;player.ground=false;level();spawnWave();hud();}
 function hud(){scoreEl.textContent=String(score).padStart(3,'0');bestEl.textContent=String(best).padStart(3,'0');coresEl.textContent=cores;}
 function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size,color){ctx.fillStyle=color;ctx.font=`bold ${size}px ui-monospace,monospace`;ctx.fillText(t,x,y)}
@@ -45,26 +52,25 @@ function draw(){
  // player glow and pixel body
  ctx.shadowBlur=18;ctx.shadowColor='#39dcff';rect(player.x-4,player.y-4,player.w+8,player.h+8,'#123e5d');ctx.shadowBlur=0;
  rect(player.x,player.y,player.w,player.h,'#42dfff');rect(player.x+4,player.y+8,20,9,'#147db3');rect(player.x+6,player.y+10,4,4,'#06111c');rect(player.x+18,player.y+10,4,4,'#06111c');rect(player.x+4,player.y+player.h-3,8,8,'#9b7cff');rect(player.x+17,player.y+player.h-3,8,8,'#9b7cff');
- text('SAIF.EXE  //  CORE COLLECTION',24,35,16,'#a9eaff');text('LEVEL 01',820,35,14,'#8caec5');
- if(ended){ctx.fillStyle='#020713cc';ctx.fillRect(0,0,W,H);text('RUN COMPLETE',365,230,34,'#62e7ff');text('ALL CORES COLLECTED — NICE WORK',320,270,16,'#d7eaff');text('PRESS RESTART TO PLAY AGAIN',350,315,14,'#9b8cff')}
+ text('SAIF.EXE  //  CORE COLLECTION',24,35,16,'#a9eaff');text(`WAVE ${String(wave).padStart(2,'0')}`,820,35,14,'#8caec5');
 }
 function update(){
- if(ended)return;
  let left=keys.ArrowLeft||keys.a||keys.A,right=keys.ArrowRight||keys.d||keys.D,jump=keys.ArrowUp||keys.w||keys.W||keys[' '];
  player.vx=left?-4.2:right?4.2:player.vx*.78;
  if(jump&&player.ground){player.vy=-12.5;player.ground=false}
  player.vy+=.55;player.x=Math.max(0,Math.min(W-player.w,player.x+player.vx));player.y+=player.vy;player.ground=false;
  platforms.forEach(p=>{if(player.x+player.w>p.x&&player.x<p.x+p.w&&player.y+player.h>=p.y&&player.y+player.h<=p.y+18&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.ground=true}});
- if(player.y>H+40){player.x=70;player.y=400;player.vy=0;score=Math.max(0,score-10)}
- orbs.forEach(o=>{if(!o.taken&&Math.hypot(player.x+14-o.x,player.y+18-o.y)<28){o.taken=true;cores++;score+=70;best=Math.max(best,score);localStorage.setItem('saifArcadeBest',best);hud()}});
- if(cores===orbs.length)ended=true;
- score=Math.max(score,0);frame++;
+ if(player.y>H+40){player.x=70;player.y=400;player.vx=player.vy=0;player.ground=false;score=Math.max(0,score-10);hud()}
+ orbs.forEach(o=>{if(!o.taken&&Math.hypot(player.x+14-o.x,player.y+18-o.y)<28){o.taken=true;cores++;waveCores++;score+=70+Math.min(wave-1,20)*5;recordBest();hud()}});
+ if(waveCores===orbs.length){wave++;waveCores=0;score+=150;recordBest();spawnWave();hud()}
+ frame++;
 }
 function loop(){update();draw();requestAnimationFrame(loop)}
-window.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')||[' ','w','W','a','A','d','D'].includes(e.key))e.preventDefault();if(e.key.toLowerCase()==='r'){reset();return}keys[e.key]=true});
-window.addEventListener('keyup',e=>keys[e.key]=false);
+window.addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;if(key.startsWith('Arrow')||[' ','w','a','d'].includes(key))e.preventDefault();if(key==='r'){if(!e.repeat)reset();return}keys[key]=true});
+window.addEventListener('keyup',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;keys[key]=false});
 window.addEventListener('blur',()=>keys={});
 document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=true});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-document.getElementById('restart').addEventListener('click',reset);bestEl.textContent=String(best).padStart(3,'0');reset();loop();
+c.addEventListener('pointerdown',()=>c.focus());
+document.getElementById('restart').addEventListener('click',()=>{reset();c.focus()});best=readBest();reset();loop();
 })();
 </script></body></html>

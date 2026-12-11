@@ -48,7 +48,7 @@ Technologies I use to build, scale, and measure digital products.
 
 [![Neon Core Run gameplay preview](https://raw.githubusercontent.com/Saif-nyt/Saif-nyt/main/assets/arcade-preview.gif)](https://saif-nyt.github.io/Saif-nyt/arcade/)
 
-**Collect every core in this tiny neon platform game.**
+**Collect cores across endless waves in this neon platform game.**
 
 <a href="https://saif-nyt.github.io/Saif-nyt/arcade/"><img src="https://img.shields.io/badge/PLAY%20NEON%20CORE%20RUN-071426?style=for-the-badge&logo=googlechrome&logoColor=39DCFF" alt="Play Neon Core Run"></a>
 

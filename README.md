@@ -18,10 +18,15 @@
 
 I'm **T. M. Saiful Islam**, a web developer and digital growth specialist. I work across web development, e-commerce, performance marketing, and conversion tracking, with a focus on useful digital experiences and clear measurement.
 
-- **Web:** React, Next.js, JavaScript, HTML, CSS, and Tailwind CSS
-- **Commerce:** WordPress, Elementor, and Shopify
-- **Growth & measurement:** Meta Ads, GA4, Meta Pixel, and conversion tracking
-- **Portfolio:** [portfolio-2-two-gamma.vercel.app](https://portfolio-2-two-gamma.vercel.app/)
+[Explore my portfolio](https://portfolio-2-two-gamma.vercel.app/)
+
+---
+
+## TECH STACK // SYSTEM CAPABILITIES
+
+Technologies I use to build, scale, and measure digital products.
+
+<img src="./assets/skills.svg" alt="Cyber skills matrix: frontend engineering; backend and database; CMS and e-commerce; marketing and analytics" width="100%">
 
 ---
 

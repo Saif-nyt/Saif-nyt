@@ -1,0 +1,17 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#050B18"/><stop offset=".55" stop-color="#08182B"/><stop offset="1" stop-color="#07101F"/></linearGradient>
+ <linearGradient id="line" x1="0" y1="0" x2="1200" y2="0"><stop stop-color="#00D4FF" stop-opacity="0"/><stop offset=".5" stop-color="#00D4FF"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="320" rx="22" fill="url(#bg)"/>
+<g opacity=".22" stroke="#1B78A8"><path d="M0 50H1200M0 100H1200M0 150H1200M0 200H1200M0 250H1200M100 0V320M200 0V320M300 0V320M400 0V320M500 0V320M600 0V320M700 0V320M800 0V320M900 0V320M1000 0V320M1100 0V320"/></g>
+<circle cx="1000" cy="155" r="115" stroke="#00D4FF" stroke-opacity=".35" stroke-width="2"/><circle cx="1000" cy="155" r="86" stroke="#8B5CF6" stroke-opacity=".45" stroke-width="2"/><circle cx="1000" cy="155" r="57" stroke="#00D4FF" stroke-opacity=".65" stroke-width="2"/>
+<path d="M880 155H1120M1000 35V275" stroke="#00D4FF" stroke-opacity=".22"/>
+<g filter="url(#glow)"><path d="M950 155L982 123L1000 141L1030 105L1050 125" stroke="#4DEBFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="950" cy="155" r="5" fill="#4DEBFF"/><circle cx="1050" cy="125" r="5" fill="#A78BFA"/></g>
+<text x="74" y="105" fill="#EAF8FF" font-family="Arial, sans-serif" font-size="24" letter-spacing="7">T. M. SAIFUL ISLAM</text>
+<text x="70" y="174" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="58" font-weight="700">BUILDING WHAT'S NEXT.</text>
+<text x="74" y="218" fill="#83DDF5" font-family="Arial, sans-serif" font-size="21" letter-spacing="2">FULL-STACK DEVELOPER  /  PRODUCT BUILDER</text>
+<path d="M74 252H820" stroke="url(#line)" stroke-width="2"/>
+<text x="74" y="285" fill="#7E9CB5" font-family="Arial, sans-serif" font-size="14" letter-spacing="3">BUILD  •  EXPERIMENT  •  SHIP  •  REPEAT</text>
+</svg>

@@ -1,39 +1,38 @@
-# Saif's GitHub Profile README — Setup
+# GitHub profile and arcade setup
 
-## 1. Put this in your profile repository
+This folder contains the files for the `Saif-nyt/Saif-nyt` profile repository.
 
-Your GitHub profile repository must be named exactly `Saif-nyt` (same as your username).
+## Publish the profile
 
-1. Open or create https://github.com/Saif-nyt/Saif-nyt
-2. Copy `README.md` to the repository root.
-3. Copy the `assets/` folder to the repository root too.
-4. Commit and push.
+Add the contents of this folder to the root of `https://github.com/Saif-nyt/Saif-nyt`, keeping the `.github/`, `arcade/`, and `assets/` paths intact. The README uses raw GitHub URLs for the banner and game preview; those images resolve after the files are pushed to the repository's `main` branch.
 
-The README uses absolute raw URLs pointing to `main`, so the banner and arcade GIF will load once these files are pushed.
+If this extracted folder is not already a Git repository, follow the commands in the final handoff to initialize it, set `main` as the branch, add the GitHub remote, commit, and push. Do not initialize a second repository if this directory is later placed inside a clone.
 
-## 2. Publish the playable mini-game
+## Publish the arcade game with GitHub Pages
 
-The game lives in `arcade/index.html`.
+The static game entry point is `arcade/index.html`; it has no build step or external runtime dependencies.
 
-1. Copy the `arcade/` folder into the profile repository.
-2. Open repository **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`, then save.
-5. The game should become available at `https://saif-nyt.github.io/Saif-nyt/arcade/`.
+1. In the repository, open **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Set the branch to **`main`** and the folder to **`/(root)`**, then save.
+4. After GitHub Pages finishes publishing, open <https://saif-nyt.github.io/Saif-nyt/arcade/>.
 
-The README play button points to `https://saif-nyt.github.io/Saif-nyt/arcade/`, matching the location of `arcade/index.html`.
+The README links to this URL and displays a GIF preview because GitHub README files do not execute JavaScript.
 
-## 3. Enable the contribution snake
+## Generate the contribution snake
 
-1. Copy `.github/workflows/snake.yml` into the repository.
-2. In **Settings → Actions → General → Workflow permissions**, allow read and write permissions.
-3. Open **Actions**, select **Generate contribution snake**, and run **Run workflow** once.
-4. The action publishes generated SVGs to the `output` branch. The snake image may take a minute to appear.
-5. If the action fails, check the workflow run logs and repository Actions permissions.
+The workflow at `.github/workflows/snake.yml` runs daily and can also be started manually from the repository's **Actions** tab. It publishes only the generated SVGs to the `output` branch; it does not push to or replace `main`.
 
-## 4. Important notes
+For the workflow's `GITHUB_TOKEN` to publish the `output` branch:
 
-- GitHub README does not run arbitrary JavaScript. The README therefore shows an animated GIF preview and links to a separate playable HTML5 game.
-- The skill icons, typing animation, and stats cards are served by third-party image services. They can occasionally be rate-limited or unavailable.
-- GitHub stats and language cards are dynamic and may not update instantly.
-- The README includes only skills and projects already established in your profile context. Review each project description and link before publishing.
+1. Open **Settings → Actions → General**.
+2. Under **Workflow permissions**, select **Read and write permissions** and save.
+3. In **Actions**, select **Generate contribution snake**, choose **Run workflow**, and start it on `main`.
+4. After a successful run, confirm that `output` contains `github-contribution-grid-snake.svg` and `github-contribution-grid-snake-dark.svg`. The README references the dark SVG on that branch.
+
+The scheduled job runs at 00:17 UTC. GitHub may take a short time to display a newly generated image.
+
+## Notes
+
+- The live follower/star badges, contribution streak graphic, and typing animation are served by external image services and may occasionally be rate-limited or unavailable.
+- The project descriptions and skills in the README are based on the linked public portfolio and project pages; check them before publishing if those sites change.

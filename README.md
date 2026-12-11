@@ -22,11 +22,12 @@ I'm **T. M. Saiful Islam**, a web developer and digital growth specialist. I wor
 
 ---
 
-## TECH STACK // SYSTEM CAPABILITIES
+<h2>TECHNOLOGY STACK</h2>
+<p>Engineering · Commerce · Digital Growth</p>
 
-Technologies I use to build, scale, and measure digital products.
-
-<img src="./assets/skills.svg" alt="Cyber skills matrix: frontend engineering; backend and database; CMS and e-commerce; marketing and analytics" width="100%">
+<p align="center">
+  <img src="./assets/skills.svg" width="100%" alt="Saiful Islam — Technology Stack" />
+</p>
 
 ---
 
